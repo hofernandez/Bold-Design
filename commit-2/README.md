@@ -19,7 +19,7 @@ Tienda online de mobiliario y decoración de diseño con carácter. Proyecto del
 | Tipografía principal | Archivo Black (títulos). H1 clamp 40–88 px, H2 clamp 28–44 px, H3 18 px. |
 | Tipografía secundaria | Work Sans (párrafos y formularios). Tamaño de párrafo 16 px (1 rem). |
 | Repositorio GitHub | https://github.com/hofernandez/Bold-Design.git |
-| Despliegue Vercel | https://TU-PROYECTO.vercel.app |
+| Despliegue Vercel | https://bold-design-nine.vercel.app?_vercel_share=hSYJiOdzOmcVuYdnCDSq9JO8hlRdJWMd |
 
 ## 2. Bocetos
 

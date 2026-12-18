@@ -18,7 +18,7 @@ Tienda online de mobiliario y decoración de diseño con carácter. Proyecto del
 | Nombre del sitio | Bold Design |
 | Logo del sitio | [`assets/logo.svg`](assets/logo.svg) |
 | Paleta de colores | Primario cobalto `#2230E8` · Acento amarillo `#FFD400` · Acento rosa `#FF4D8D` · Texto `#0A1033` · Fondo `#F4F5FB` · Superficie alterna `#E8EAF8` |
-| Nombre y URL API externa | DummyJSON, categorías `furniture`, `home-decoration` y `kitchen-accessories`: `https://dummyjson.com/products/category/{categoria}` |
+| Nombre y URL API externa | DummyJSON, categorías `furniture`, `home-decoration` y `kitchen-accessories`: `https://dummyjson.com/products/category` |
 | Tipografía principal | Archivo Black (títulos). H1 clamp 40–88 px, H2 clamp 28–44 px, H3 18 px. |
 | Tipografía secundaria | Work Sans (párrafos y formularios). Tamaño de párrafo 16 px (1 rem). |
 | Repositorio GitHub | https://github.com/hofernandez/Bold-Design.git |

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Logotipo de Bold Design">
+  <rect x="2" y="2" width="60" height="60" fill="#2230E8" stroke="#0A1033" stroke-width="4"/>
+  <rect x="16" y="13" width="11" height="38" fill="#FFFFFF"/>
+  <path d="M27 13h9a9.5 9.5 0 0 1 0 19h-9z" fill="#FFD400"/>
+  <path d="M27 32h11a9.5 9.5 0 0 1 0 19H27z" fill="#FF4D8D"/>
+</svg>

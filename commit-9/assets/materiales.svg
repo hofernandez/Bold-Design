@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" width="640" height="200">
+  <rect width="640" height="200" fill="#F4F5FB"/>
+  <g stroke="#0A1033" stroke-width="3">
+    <rect x="12" y="12" width="140" height="140" fill="#B07A45"/>
+    <rect x="172" y="12" width="140" height="140" fill="#3B4A8C"/>
+    <rect x="332" y="12" width="140" height="140" fill="#FFFFFF"/>
+    <rect x="492" y="12" width="136" height="140" fill="#A8E6F2"/>
+  </g>
+  <g stroke="#7A4E25" stroke-width="3" fill="none">
+    <path d="M12 40h140M12 70h140M12 100h140M12 130h140" />
+  </g>
+  <g stroke="#6E7FD1" stroke-width="2"><path d="M172 12l140 140M172 52l100 100M212 12l100 100"/></g>
+  <circle cx="402" cy="82" r="42" fill="#FF4D8D" stroke="#0A1033" stroke-width="3"/>
+  <ellipse cx="560" cy="82" rx="30" ry="50" fill="#FFFFFF" fill-opacity=".55" stroke="#0A1033" stroke-width="3"/>
+  <g font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#0A1033">
+    <text x="12" y="180">Roble macizo</text>
+    <text x="172" y="180">Acero lacado</text>
+    <text x="332" y="180">Cerámica esmaltada</text>
+    <text x="492" y="180">Vidrio soplado</text>
+  </g>
+</svg>

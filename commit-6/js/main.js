@@ -1,0 +1,225 @@
+/* ==========================================================
+   Bold Design | main.js (JavaScript Vanilla, sin librerías)
+   1 Configuración · 2 Utilidades · 3 API (fetch + try/catch)
+   4 Catálogo y filtros · 5 Carrito · 6 Preferencias de vista
+   7 Navegación · 8 Formulario · 9 Arranque
+   ========================================================== */
+
+"use strict";
+
+/* ---------- 1. Configuración ---------- */
+const API_BASE = "https://dummyjson.com/products/category/";
+const CATEGORIAS_API = ["furniture", "home-decoration", "kitchen-accessories"];
+const NOMBRES_CATEGORIA = {
+  "furniture": "Mobiliario",
+  "home-decoration": "Decoración",
+  "kitchen-accessories": "Cocina",
+};
+const ESCALA = { min: 85, max: 140, paso: 10, defecto: 100 };
+
+const estado = {
+  productos: [],
+  carrito: [], // [{ id, title, price, cantidad }]
+};
+
+/* ---------- 2. Utilidades ---------- */
+const $ = (selector, ambito = document) => ambito.querySelector(selector);
+const $$ = (selector, ambito = document) => [...ambito.querySelectorAll(selector)];
+
+const formatoPrecio = new Intl.NumberFormat("es-ES", {
+  style: "currency",
+  currency: "EUR",
+});
+
+function guardar(clave, valor) {
+  try {
+    localStorage.setItem(clave, JSON.stringify(valor));
+  } catch (error) {
+    console.warn("No se pudo guardar en localStorage:", error);
+  }
+}
+
+function leer(clave, porDefecto) {
+  try {
+    const bruto = localStorage.getItem(clave);
+    return bruto === null ? porDefecto : JSON.parse(bruto);
+  } catch (error) {
+    return porDefecto;
+  }
+}
+
+function normalizar(texto) {
+  return texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+
+/* ---------- 3. API externa asíncrona ---------- */
+async function pedirCategoria(slug) {
+  const respuesta = await fetch(`${API_BASE}${slug}`);
+  if (!respuesta.ok) {
+    throw new Error(`El servidor respondió con el código ${respuesta.status}.`);
+  }
+  const datos = await respuesta.json();
+  if (!Array.isArray(datos.products)) {
+    throw new Error("La respuesta del servidor no tiene el formato esperado.");
+  }
+  return datos.products;
+}
+
+async function cargarProductos() {
+  mostrarCargando();
+  try {
+    const listas = await Promise.all(CATEGORIAS_API.map(pedirCategoria));
+    estado.productos = listas.flat();
+    if (estado.productos.length === 0) {
+      throw new Error("El catálogo ha llegado vacío.");
+    }
+    rellenarCategorias();
+    ocultarEstados();
+    aplicarFiltros();
+  } catch (error) {
+    console.error("Error al cargar el catálogo:", error);
+    mostrarError(
+      error instanceof TypeError
+        ? "No hay conexión con el servidor. Revisa tu red e inténtalo de nuevo."
+        : `No hemos podido cargar el catálogo. ${error.message}`
+    );
+  }
+}
+
+function mostrarCargando() {
+  $("#status-loading").hidden = false;
+  $("#status-error").hidden = true;
+  $("#status-empty").hidden = true;
+  $("#product-grid").replaceChildren();
+  $("#results-count").textContent = "";
+}
+
+function mostrarError(mensaje) {
+  $("#status-loading").hidden = true;
+  $("#status-error").hidden = false;
+  $("#error-message").textContent = mensaje;
+}
+
+function ocultarEstados() {
+  $("#status-loading").hidden = true;
+  $("#status-error").hidden = true;
+}
+
+/* ---------- 4. Catálogo y filtros ---------- */
+function rellenarCategorias() {
+  const select = $("#category");
+  const actual = select.value;
+  select.replaceChildren(new Option("Todas las categorías", "todas"));
+  CATEGORIAS_API.forEach((slug) => {
+    select.append(new Option(NOMBRES_CATEGORIA[slug] || slug, slug));
+  });
+  select.value = actual && [...select.options].some((o) => o.value === actual) ? actual : "todas";
+}
+
+function aplicarFiltros() {
+  const texto = normalizar($("#search").value.trim());
+  const categoria = $("#category").value;
+  const orden = $("#sort").value;
+
+  let lista = estado.productos.filter((p) => {
+    const coincideTexto = normalizar(`${p.title} ${p.description}`).includes(texto);
+    const coincideCategoria = categoria === "todas" || p.category === categoria;
+    return coincideTexto && coincideCategoria;
+  });
+
+  const ordenadores = {
+    "precio-asc": (a, b) => a.price - b.price,
+    "precio-desc": (a, b) => b.price - a.price,
+    "valoracion": (a, b) => b.rating - a.rating,
+  };
+  if (ordenadores[orden]) lista = [...lista].sort(ordenadores[orden]);
+
+  pintarProductos(lista);
+}
+
+function crearTarjeta(producto) {
+  const tarjeta = document.createElement("article");
+  tarjeta.className = "card";
+
+  const media = document.createElement("div");
+  media.className = "card-media";
+  const img = document.createElement("img");
+  img.src = producto.thumbnail;
+  img.alt = `${producto.title}, producto de ${NOMBRES_CATEGORIA[producto.category] || producto.category}`;
+  img.width = 300;
+  img.height = 300;
+  img.loading = "lazy";
+  media.append(img);
+
+  const cuerpo = document.createElement("div");
+  cuerpo.className = "card-body";
+
+  const etiqueta = document.createElement("span");
+  etiqueta.className = "card-category";
+  etiqueta.textContent = NOMBRES_CATEGORIA[producto.category] || producto.category;
+
+  const titulo = document.createElement("h3");
+  titulo.textContent = producto.title;
+
+  const meta = document.createElement("p");
+  meta.className = "card-meta";
+  const valoracion = document.createElement("span");
+  valoracion.textContent = `Valoración ${producto.rating.toFixed(1)}/5`;
+  const stock = document.createElement("span");
+  stock.textContent = producto.stock > 0 ? `${producto.stock} en stock` : "Agotado";
+  meta.append(valoracion, stock);
+
+  const pie = document.createElement("div");
+  pie.className = "card-footer";
+  const precio = document.createElement("span");
+  precio.className = "card-price";
+  precio.textContent = formatoPrecio.format(producto.price);
+
+  const boton = document.createElement("button");
+  boton.type = "button";
+  boton.className = "btn btn-primary";
+  boton.dataset.add = producto.id;
+  boton.textContent = "Añadir";
+  boton.setAttribute("aria-label", `Añadir ${producto.title} al carrito`);
+  if (producto.stock === 0) boton.disabled = true;
+
+  pie.append(precio, boton);
+  cuerpo.append(etiqueta, titulo, meta, pie);
+  tarjeta.append(media, cuerpo);
+  return tarjeta;
+}
+
+function pintarProductos(lista) {
+  const rejilla = $("#product-grid");
+  rejilla.replaceChildren(...lista.map(crearTarjeta));
+  $("#status-empty").hidden = lista.length > 0;
+  const total = estado.productos.length;
+  $("#results-count").textContent =
+    lista.length === 1
+      ? `1 pieza de ${total}`
+      : `${lista.length} piezas de ${total}`;
+}
+
+function iniciarCatalogo() {
+  const formulario = $("#filters");
+  formulario.addEventListener("input", aplicarFiltros);
+  formulario.addEventListener("submit", (e) => e.preventDefault());
+  formulario.addEventListener("reset", () => {
+    // El reset vacía los campos después del evento: esperamos un ciclo.
+    setTimeout(aplicarFiltros, 0);
+  });
+  $("#retry").addEventListener("click", cargarProductos);
+
+  $("#product-grid").addEventListener("click", (e) => {
+    const boton = e.target.closest("[data-add]");
+    if (!boton) return;
+    anadirAlCarrito(Number(boton.dataset.add));
+  });
+}
+
+
+/* ---------- 9. Arranque ---------- */
+document.addEventListener("DOMContentLoaded", () => {
+  iniciarCatalogo();
+  cargarProductos();
+});

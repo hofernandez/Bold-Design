@@ -2,11 +2,6 @@
 
 Tienda online de mobiliario y decoración de diseño con carácter. Proyecto del módulo **M04/0373 Lenguajes de marcas y sistemas de gestión de información** (La Salle FP Online), hecho solo con HTML5, CSS3 y JavaScript Vanilla, sin librerías ni frameworks.
 
-- **Web publicada:** https://TU-PROYECTO.vercel.app
-- **Repositorio:** https://github.com/TU-USUARIO/bold-design
-
-> Sustituye `TU-PROYECTO` y `TU-USUARIO` por tus datos reales antes de entregar y comprueba que ambos enlaces abren.
-
 ## 1. Tabla de planificación
 
 | Requisito | Respuesta |
@@ -70,10 +65,6 @@ Tienda online de mobiliario y decoración de diseño con carácter. Proyecto del
 
 El carrito, el tema y el tamaño de texto se guardan en `localStorage`.
 
-### Capturas de pantalla
-
-Añade aquí tus capturas una vez desplegada la web (carpeta `assets/`):
-
 ```markdown
 ![Inicio](assets/captura-inicio.png)
 ![Catálogo con filtros](assets/captura-catalogo.png)
@@ -96,8 +87,3 @@ Herramienta consultada: **Claude (Anthropic)**.
 - Propuesta de identidad visual, paleta y tipografías.
 - Generación de los bocetos (SVG) y de este README.
 
-> Revisa este apartado y ajústalo con total honestidad a lo que hayas hecho tú: qué has entendido, modificado y probado por tu cuenta.
-
-## 7. Despliegue y control de versiones
-
-Consulta [`GUIA-DESPLIEGUE.md`](GUIA-DESPLIEGUE.md) para los comandos de Git y los pasos de Vercel.

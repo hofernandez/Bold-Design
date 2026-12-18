@@ -68,11 +68,7 @@ Tienda online de mobiliario y decoración de diseño con carácter. Proyecto del
 | Botón de tema | Alterna modo claro y oscuro. Respeta `prefers-color-scheme` y recuerda la elección. |
 | A− / A+ | Reduce o aumenta el tamaño de texto de toda la web (85 % a 140 %). |
 
-El carrito, el tema y el tamaño de texto se guardan en `localStorage`.
-
-### Capturas de pantalla
-
-Añade aquí tus capturas una vez desplegada la web (carpeta `assets/`):
+El carrito, el tema y el tamaño de texto se guardan en `localStorage`
 
 ```markdown
 ![Inicio](assets/captura-inicio.png)
@@ -95,8 +91,6 @@ Herramienta consultada: **Claude (Anthropic)**.
 - Generación de la primera versión del código HTML, CSS y JavaScript.
 - Propuesta de identidad visual, paleta y tipografías.
 - Generación de los bocetos (SVG) y de este README.
-
-> Revisa este apartado y ajústalo con total honestidad a lo que hayas hecho tú: qué has entendido, modificado y probado por tu cuenta.
 
 ## 7. Despliegue y control de versiones
 

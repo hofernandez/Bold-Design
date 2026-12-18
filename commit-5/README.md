@@ -16,7 +16,7 @@ Tienda online de mobiliario y decoración de diseño con carácter. Proyecto del
 | Nombre y URL API externa | DummyJSON, categorías `furniture`, `home-decoration` y `kitchen-accessories`: `https://dummyjson.com/products/category/{categoria}` |
 | Tipografía principal | Archivo Black (títulos). H1 clamp 40–88 px, H2 clamp 28–44 px, H3 18 px. |
 | Tipografía secundaria | Work Sans (párrafos y formularios). Tamaño de párrafo 16 px (1 rem). |
-| Repositorio GitHub | https://github.com/TU-USUARIO/bold-design |
+| Repositorio GitHub | https://github.com/hofernandez/Bold-Design.git |
 | Despliegue Vercel | https://TU-PROYECTO.vercel.app |
 
 ## 2. Bocetos
